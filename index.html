@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiat Justitia Ruat Caelum - Demokrasi & Rule of Law</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: moveGrid 20s linear infinite;
+    }
+
+    @keyframes moveGrid {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 900px;
+        animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        color: #1e3c72;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .hero .latin {
+        font-size: 2rem;
+        color: #7e22ce;
+        font-style: italic;
+        margin-bottom: 1rem;
+    }
+
+    .hero .meaning {
+        font-size: 1.3rem;
+        color: #555;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+        40% { transform: translateX(-50%) translateY(-20px); }
+        60% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .scroll-indicator svg {
+        width: 30px;
+        height: 30px;
+        fill: white;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+    }
+
+    .section {
+        background: white;
+        margin: 2rem 0;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+
+    .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid #1e3c72;
+    }
+
+    .section-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #1e3c72, #7e22ce);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.5rem;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .section h2 {
+        font-size: 2rem;
+        color: #1e3c72;
+        font-weight: 600;
+    }
+
+    .content-block {
+        margin: 1.5rem 0;
+        line-height: 1.8;
+        font-size: 1.1rem;
+        color: #444;
+    }
+
+    .highlight-box {
+        background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        padding: 2rem;
+        border-radius: 10px;
+        border-left: 5px solid #7e22ce;
+        margin: 1.5rem 0;
+        transition: transform 0.3s ease;
+    }
+
+    .highlight-box:hover {
+        transform: translateX(10px);
+    }
+
+    .quote {
+        font-style: italic;
+        color: #7e22ce;
+        font-size: 1.2rem;
+        padding: 1.5rem;
+        background: #f9fafb;
+        border-radius: 10px;
+        margin: 1.5rem 0;
+        position: relative;
+    }
+
+    .quote::before {
+        content: '"';
+        font-size: 4rem;
+        color: #1e3c72;
+        position: absolute;
+        top: -10px;
+        left: 10px;
+        opacity: 0.3;
+    }
+
+    .pasal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .pasal-card {
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        padding: 2rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .pasal-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .pasal-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #fbbf24;
+    }
+
+    .pasal-card p {
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+
+    .principles-list {
+        counter-reset: principles;
+        margin: 2rem 0;
+    }
+
+    .principle-item {
+        counter-increment: principles;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        background: #f9fafb;
+        border-radius: 10px;
+        position: relative;
+        padding-left: 5rem;
+        transition: all 0.3s ease;
+    }
+
+    .principle-item:hover {
+        background: #e5e7eb;
+        transform: translateX(10px);
+    }
+
+    .principle-item::before {
+        content: counter(principles);
+        position: absolute;
+        left: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(135deg, #1e3c72, #7e22ce);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .conclusion {
+        background: linear-gradient(135deg, #1e3c72, #7e22ce);
+        color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        margin: 3rem 0;
+        text-align: center;
+    }
+
+    .conclusion h2 {
+        color: #fbbf24;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .conclusion p {
+        font-size: 1.2rem;
+        line-height: 2;
+        margin: 1rem 0;
+    }
+
+    .footer {
+        background: #1e3c72;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 2rem;
+        }
+        .hero .latin {
+            font-size: 1.5rem;
+        }
+        .section {
+            padding: 2rem 1.5rem;
+        }
+        .pasal-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Fiat Justitia Ruat Caelum</h1>
+            <p class="latin">"Tegakkan Keadilan Walau Langit Runtuh"</p>
+            <p class="meaning">Prinsip fundamental demokrasi yang menegaskan bahwa keadilan harus ditegakkan tanpa kompromi, dan kekuasaan harus tunduk pada hukum.</p>
+        </div>
+        <div class="scroll-indicator" onclick="document.querySelector('.container').scrollIntoView({behavior: 'smooth'})">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+        </div>
+    </div>
+
+```
+<div class="container">
+    <div class="section" data-section="1">
+        <div class="section-header">
+            <div class="section-icon">📜</div>
+            <h2>Pengertian</h2>
+        </div>
+        <div class="content-block">
+            <p>Ungkapan Fiat Justitia Ruat Caelum berasal dari bahasa Latin yang berarti "Tegakkan keadilan walau langit runtuh." Kutipan ini menegaskan bahwa keadilan harus ditegakkan apa pun risikonya.</p>
+        </div>
+        <div class="highlight-box">
+            <p>Dalam konteks demokrasi, maknanya adalah bahwa kekuasaan rakyat dan pemerintahan harus tunduk pada hukum, bukan sebaliknya. Hukum menjadi penuntun demokrasi agar tidak berubah menjadi alat kekuasaan.</p>
+        </div>
+    </div>
+
+    <div class="section" data-section="2">
+        <div class="section-header">
+            <div class="section-icon">⚖️</div>
+            <h2>Demokrasi dengan Rule of Law</h2>
+        </div>
+        <div class="quote">
+            Menurut Ahmad Sanusi, demokrasi sejati tidak hanya berarti kekuasaan dari rakyat, tetapi juga kekuasaan yang dibatasi dan diarahkan oleh hukum.
+        </div>
+        <div class="content-block">
+            <p>Rule of law memastikan setiap keputusan pemerintah didasarkan pada hukum yang sah dan menjamin keadilan bagi seluruh warga negara. Tanpa supremasi hukum, demokrasi akan kehilangan makna karena kebebasan tanpa aturan melahirkan ketidakadilan.</p>
+        </div>
+        <div class="highlight-box">
+            <p><strong>Prinsip Kunci:</strong> Dalam prinsip ini, hukum menjadi pelindung rakyat, dan keadilan menjadi tujuan tertinggi negara.</p>
+        </div>
+    </div>
+
+    <div class="section" data-section="3">
+        <div class="section-header">
+            <div class="section-icon">✓</div>
+            <h2>Wujud dan Penerapan</h2>
+        </div>
+        <div class="principles-list">
+            <div class="principle-item">
+                <p>Pemerintah dan lembaga negara wajib mematuhi hukum</p>
+            </div>
+            <div class="principle-item">
+                <p>Setiap warga negara memiliki hak dan kedudukan yang sama di depan hukum</p>
+            </div>
+            <div class="principle-item">
+                <p>Pengadilan harus merdeka dan bebas dari intervensi politik</p>
+            </div>
+            <div class="principle-item">
+                <p>Proses pembuatan kebijakan harus mengikuti peraturan dan asas keadilan</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" data-section="4">
+        <div class="section-header">
+            <div class="section-icon">📖</div>
+            <h2>Landasan Hukum UUD 1945</h2>
+        </div>
+        <div class="pasal-grid">
+            <div class="pasal-card">
+                <h3>Pasal 1 Ayat (3)</h3>
+                <p>Negara Indonesia adalah negara hukum.</p>
+            </div>
+            <div class="pasal-card">
+                <h3>Pasal 27 Ayat (1)</h3>
+                <p>Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan.</p>
+            </div>
+            <div class="pasal-card">
+                <h3>Pasal 28D Ayat (1)</h3>
+                <p>Setiap orang berhak atas kepastian hukum yang adil.</p>
+            </div>
+            <div class="pasal-card">
+                <h3>Pasal 24 Ayat (1)</h3>
+                <p>Kekuasaan kehakiman bersifat merdeka untuk menegakkan hukum dan keadilan.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" data-section="5">
+        <div class="section-header">
+            <div class="section-icon">🎓</div>
+            <h2>Relevansi dengan Prinsip Ahmad Sanusi</h2>
+        </div>
+        <div class="content-block">
+            <p>Ahmad Sanusi menekankan bahwa demokrasi tanpa hukum akan kehilangan arah. Keadilan hanya bisa hidup jika hukum ditegakkan secara konsisten.</p>
+        </div>
+        <div class="highlight-box">
+            <p>Prinsip Fiat Justitia Ruat Caelum menjadi cerminan pandangan Sanusi bahwa dalam demokrasi, hukum adalah pengendali kekuasaan, dan keadilan adalah tujuannya.</p>
+        </div>
+        <div class="content-block">
+            <p>Negara yang berlandaskan hukum akan menempatkan rakyat sebagai subjek yang dilindungi, bukan objek kekuasaan.</p>
+        </div>
+    </div>
+
+    <div class="conclusion">
+        <h2>Kesimpulan</h2>
+        <p>Prinsip Fiat Justitia Ruat Caelum mencerminkan semangat demokrasi dengan rule of law yang diajarkan Ahmad Sanusi.</p>
+        <p>Demokrasi sejati bukan sekadar kekuasaan dari rakyat, tetapi kekuasaan yang dibatasi, diawasi, dan dijalankan berdasarkan hukum.</p>
+        <p>Supremasi hukum memastikan keadilan berlaku untuk semua tanpa pandang jabatan, kekuatan, atau status sosial.</p>
+        <p>Hukum menjaga agar kebebasan dalam demokrasi tidak berubah menjadi kesewenang-wenangan.</p>
+        <p><strong>Ketika hukum ditegakkan, keadilan hidup, dan demokrasi menemukan maknanya sebagai sistem yang melindungi martabat manusia.</strong></p>
+    </div>
+</div>
+
+<div class="footer">
+    <p>&copy; 2025 Materi PPKn - Fiat Justitia Ruat Caelum</p>
+    <p>Demokrasi & Rule of Law menurut Ahmad Sanusi</p>
+</div>
+
+<script>
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+    });
+
+    document.querySelectorAll('.pasal-card').forEach(card => {
+        card.addEventListener('click', function() {
+            this.style.transform = 'scale(1.05) translateY(-10px)';
+            setTimeout(() => {
+                this.style.transform = 'translateY(-10px)';
+            }, 200);
+        });
+    });
+</script>
+```
+
+</body>
+</html>
